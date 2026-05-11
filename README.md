@@ -1,9 +1,11 @@
 # VPN History Shorts — «Как АНБ сломало половину VPN мира»
 
-Вертикальный shorts-ролик 1080×1920, 59.5 сек, 30 fps, h264/AAC.
+Вертикальный shorts-ролик 1080×1920, **62.5 сек**, 30 fps, h264/AAC.
 Пайплайн полностью на Linux + Python + ffmpeg + sox + edge-tts. Без онлайн-сервисов кроме edge-tts (бесплатный API Microsoft).
 
-Файл: [`vpn_nsa_v1.mp4`](./vpn_nsa_v1.mp4) (~14 МБ).
+Файл: [`vpn_nsa.mp4`](./vpn_nsa.mp4) (~15 МБ).
+
+**v2 (текущая):** добавлен title-card в начале («КАК АНБ СЛОМАЛО ПОЛОВИНУ VPN МИРА»), подложена пользовательская музыка (Dorian Concept — *Hide* slowed+reverbed), голос сделан громче музыки (voice volume 2.0 vs music 0.32 + sidechain ducking ratio=12).
 
 ---
 
@@ -57,21 +59,23 @@
 
 | # | Время | Сцена | Главное |
 |---|---|---|---|
-| 1 | 0–4.2 с | **HOOK** | «2013-й. Эдвард Сноуден.» — силуэт + 1.5 млн файлов в папке. |
-| 2 | 4.2–11.3 с | **BULLRUN** | Имя программы, бюджет $250 млн/год, цель — «сломать шифрование». |
-| 3 | 11.3–13.8 с | **TWIST** | «Не извне» (зачёркнуто) → «**ИЗНУТРИ**» (slam-in). |
-| 4 | 13.8–22.5 с | **PAYOFF: Dual_EC** | АНБ платит RSA $10 млн → Dual_EC становится стандартом NIST → внутри бэкдор (жук на тексте). |
-| 5 | 22.5–33.1 с | **IPsec падает** | Корпоративный VPN, 1024-битный Diffie-Hellman — у всех один → АНБ его взломало → VPN превращается в «открытую книгу» под красным глазом. |
-| 6 | 33.1–35.6 с | **PPTP RIP** | Надгробие «PPTP ✝ 2012» + MS-CHAPv2 сломан. |
-| 7 | 35.6–39.1 с | **OpenVPN устоял** | Зелёный щит с галочкой. Без Dual_EC. |
-| 8 | 39.1–45.5 с | **2015 — Доненфельд** | Имя Jason Donenfeld + одинокая фигура за ноутбуком + «**WIREGUARD**» с молнией + «С НУЛЯ. ОДИН.» |
-| 9 | 45.5–50.9 с | **Криптография** | ChaCha20 + Curve25519 (визуализация эллиптической кривой) + «4 000 строк» с баром vs OpenSSL ~600k. |
-| 10 | 50.9–53.9 с | **Linux Kernel** | Tux + «LINUX KERNEL 5.6» (март 2020). |
-| 11 | 53.9–59.5 с | **PAYOFF** | «Ни одного бэкдора», глобус с замками по орбите → «Один парень слил папку — и переписал интернет». |
+| 0 | 0–2.81 с | **TITLE CARD** (новое в v2) | «VPN HISTORY • EP. 1» → «КАК АНБ СЛОМАЛО ПОЛОВИНУ VPN МИРА» — пунч строка за строкой + красная полоса «CLASSIFIED» внизу. |
+| 1 | 2.8–6.8 с | **HOOK** | «2013-й. Эдвард Сноуден.» — силуэт + 1.5 млн файлов в папке. |
+| 2 | 6.8–13.9 с | **BULLRUN** | Имя программы, бюджет $250 млн/год, цель — «сломать шифрование». |
+| 3 | 13.9–16.4 с | **TWIST** | «Не извне» (зачёркнуто) → «**ИЗНУТРИ**» (slam-in). |
+| 4 | 16.4–25.1 с | **PAYOFF: Dual_EC** | АНБ платит RSA $10 млн → Dual_EC становится стандартом NIST → внутри бэкдор (жук на тексте). |
+| 5 | 25.1–35.7 с | **IPsec падает** | Корпоративный VPN, 1024-битный Diffie-Hellman — у всех один → АНБ его взломало → VPN превращается в «открытую книгу» под красным глазом. |
+| 6 | 35.7–38.3 с | **PPTP RIP** | Надгробие «PPTP ✝ 2012» + MS-CHAPv2 сломан. |
+| 7 | 38.3–41.8 с | **OpenVPN устоял** | Зелёный щит с галочкой. Без Dual_EC. |
+| 8 | 41.8–48.1 с | **2015 — Доненфельд** | Имя Jason Donenfeld + одинокая фигура за ноутбуком + «**WIREGUARD**» с молнией + «С НУЛЯ. ОДИН.» |
+| 9 | 48.1–53.5 с | **Криптография** | ChaCha20 + Curve25519 (визуализация эллиптической кривой) + «4 000 строк» с баром vs OpenSSL ~600k. |
+| 10 | 53.5–56.5 с | **Linux Kernel** | Tux + «LINUX KERNEL 5.6» (март 2020). |
+| 11 | 56.5–62.5 с | **PAYOFF** | «Ни одного бэкдора», глобус с замками по орбите → «Один парень слил папку — и переписал интернет». |
 
 ### Сценарий целиком (`script.txt`)
 
 ```
+Как АНБ сломало половину VPN мира.
 2013-й. Эдвард Сноуден.
 Полтора миллиона файлов.
 Внутри — программа BULLRUN.
@@ -121,7 +125,9 @@ curl -sLo Montserrat-Bold.ttf      "https://github.com/JulietaUla/Montserrat/raw
 ```
 
 ### Музыка
-Музыка в этом ролике — собственный «dark cinematic bed», сгенерированный sox+ffmpeg (см. `build_music.py`). Никаких внешних треков, лицензия чистая.
+**v2 (текущая):** подложена пользовательская музыка — **Dorian Concept — *Hide* (Slowed x Reverbed)**. Обрезается до 63 сек, ресамплится в 48 kHz mono, добавляется fade in/out — это делает одно-разовый `ffmpeg` вызов в пиайплайне (см. ниже). Громкость коробки 0.32 (против голоса 2.0) + sidechain ducking под голосом — музыка явно тише диктора.
+
+**v1 (история):** синтезированный dark cinematic bed (`build_music.py`, sub-bass + minor-triad pad + heartbeat-kick). Скрипт остаётся в репо и может быть возвращён (лицензия чистая, без внешних треков).
 
 ---
 
@@ -130,7 +136,7 @@ curl -sLo Montserrat-Bold.ttf      "https://github.com/JulietaUla/Montserrat/raw
 ```
 [ script.txt ] ──> edge-tts ──> voice.mp3 ──> atempo=1.13 ──> voice_final.mp3
                                                       \
-[ render.py ] ──> frames/*.png ───────────────────────> ffmpeg ──> vpn_nsa_v1.mp4
+[ render.py ] ──> frames/*.png ───────────────────────> ffmpeg ──> vpn_nsa.mp4
                                                       /
 [ build_music.py ] ──> bg_music.wav                  /
 [ build_audio.py ] ──> sfx/fx.wav  +  voice_final.mp3
@@ -138,10 +144,10 @@ curl -sLo Montserrat-Bold.ttf      "https://github.com/JulietaUla/Montserrat/raw
 ```
 
 5 стадий:
-1. **Сценарий** — текст `script.txt` (~95 слов).
-2. **TTS** — `edge-tts ru-RU-DmitryNeural --rate=+25%`, потом `atempo=1.13` чтобы дотянуть до 59.34 сек.
-3. **Кадры** — Python + PIL, 30 fps × 59.5 с = **1785 кадров** (parallelism через `multiprocessing.Pool`).
-4. **Аудио** — голос + тёмный синтезированный бэк (sub-bass + minor-triad pad + heartbeat-kick) + 27 SFX-пинов на склейках.
+1. **Сценарий** — текст `script.txt` (~100 слов, начинается с тайтла «Как АНБ сломало половину VPN мира»).
+2. **TTS** — `edge-tts ru-RU-DmitryNeural --rate=+25%`, потом `atempo=1.13` чтобы дотянуть до **61.99 сек**.
+3. **Кадры** — Python + PIL, 30 fps × 62.5 с = **1875 кадров** (parallelism через `multiprocessing.Pool`).
+4. **Аудио** — голос (volume 2.0) + пользовательская музыка (volume 0.32 + sidechain ducking) + 28 SFX-пинов на склейках.
 5. **Финал** — `ffmpeg` склеивает PNG-секвенцию с аудио в mp4.
 
 ---
@@ -161,7 +167,7 @@ edge-tts \
 
 ```bash
 ffmpeg -y -i voice.mp3 -filter:a "atempo=1.13" voice_final.mp3
-# 59.34 сек.
+# 61.99 сек.
 ```
 
 `voice.vtt` нужен только как справочник: тайминги фраз делим на 1.13 — и подставляем в массив `SUBTITLES` в `render.py`.
@@ -177,21 +183,22 @@ ffmpeg -y -i voice.mp3 -filter:a "atempo=1.13" voice_final.mp3
 ```python
 W, H = 1080, 1920
 FPS = 30
-DURATION = 59.5
-TOTAL_FRAMES = int(DURATION * FPS)  # 1785
+DURATION = 62.5
+TOTAL_FRAMES = int(DURATION * FPS)  # 1875
 
 SCENES = [
-    (0.00,   4.18, scene_snowden,   ACCENT_CYAN,   BG_DEEP),
-    (4.18,  11.33, scene_bullrun,   ACCENT_RED,    BG_DARK_RED),
-    (11.33, 13.78, scene_inside,    ACCENT_RED,    BG_DARK_RED),
-    (13.78, 22.45, scene_rsa_deal,  ACCENT_ORANGE, BG_DARK_RED),
-    (22.45, 33.10, scene_ipsec,     ACCENT_ORANGE, BG_DARK_RED),
-    (33.10, 35.65, scene_pptp,      ACCENT_GRAY,   BG_DARK),
-    (35.65, 39.14, scene_openvpn,   ACCENT_GREEN,  BG_DARK_GREEN),
-    (39.14, 45.50, scene_donenfeld, ACCENT_VIOLET, BG_DARK_VIOLET),
-    (45.50, 50.87, scene_crypto,    ACCENT_CYAN,   BG_DARK_VIOLET),
-    (50.87, 53.86, scene_linux,     ACCENT_CYAN,   BG_DEEP),
-    (53.86, 60.00, scene_payoff,    ACCENT_CYAN,   BG_DEEP),
+    (0.00,   2.81, scene_title,     ACCENT_CYAN,   BG_DEEP),    # NEW in v2
+    (2.81,   6.79, scene_snowden,   ACCENT_CYAN,   BG_DEEP),
+    (6.79,  13.94, scene_bullrun,   ACCENT_RED,    BG_DARK_RED),
+    (13.94, 16.39, scene_inside,    ACCENT_RED,    BG_DARK_RED),
+    (16.39, 25.06, scene_rsa_deal,  ACCENT_ORANGE, BG_DARK_RED),
+    (25.06, 35.71, scene_ipsec,     ACCENT_ORANGE, BG_DARK_RED),
+    (35.71, 38.26, scene_pptp,      ACCENT_GRAY,   BG_DARK),
+    (38.26, 41.75, scene_openvpn,   ACCENT_GREEN,  BG_DARK_GREEN),
+    (41.75, 48.12, scene_donenfeld, ACCENT_VIOLET, BG_DARK_VIOLET),
+    (48.12, 53.48, scene_crypto,    ACCENT_CYAN,   BG_DARK_VIOLET),
+    (53.48, 56.47, scene_linux,     ACCENT_CYAN,   BG_DEEP),
+    (56.47, 63.00, scene_payoff,    ACCENT_CYAN,   BG_DEEP),
 ]
 ```
 
@@ -276,7 +283,7 @@ from multiprocessing import Pool, cpu_count
 with Pool(cpu_count() - 1) as pool:
     pool.map(_render_one, range(TOTAL_FRAMES))
 ```
-На 8-ядерном VM 1785 кадров рендерятся за ~5 минут.
+На 8-ядерном VM 1875 кадров рендерятся за ~5 минут.
 
 ---
 
@@ -356,13 +363,13 @@ SCENE_CUTS = [
 ffmpeg -y \
   -i voice_final.mp3 -i bg_music.wav -i sfx/fx.wav \
   -filter_complex "\
-[0:a]aresample=48000,pan=mono|c0=c0,apad,atrim=0:59.5,volume=1.7[v]; \
-[1:a]aresample=48000,pan=mono|c0=c0,atrim=0:59.5,\
-     afade=t=in:st=0:d=0.3,afade=t=out:st=58.5:d=1.0,volume=0.45[m_raw]; \
+[0:a]aresample=48000,pan=mono|c0=c0,apad,atrim=0:62.5,volume=2.0[v]; \
+[1:a]aresample=48000,pan=mono|c0=c0,atrim=0:62.5,\
+     afade=t=in:st=0:d=0.4,afade=t=out:st=61.0:d=1.4,volume=0.32[m_raw]; \
 [v]asplit=2[vmain][vsc]; \
-[m_raw][vsc]sidechaincompress=threshold=0.04:ratio=10:attack=20:release=350:makeup=1[m_duck]; \
-[2:a]aresample=48000,pan=mono|c0=c0,atrim=0:59.5,volume=0.65[f]; \
-[vmain][m_duck][f]amix=inputs=3:duration=longest:normalize=0,atrim=0:59.5[mix]; \
+[m_raw][vsc]sidechaincompress=threshold=0.035:ratio=12:attack=15:release=320:makeup=1[m_duck]; \
+[2:a]aresample=48000,pan=mono|c0=c0,atrim=0:62.5,volume=0.6[f]; \
+[vmain][m_duck][f]amix=inputs=3:duration=longest:normalize=0,atrim=0:62.5[mix]; \
 [mix]loudnorm=I=-14:LRA=11:TP=-1.5[out]" \
   -map "[out]" -c:a aac -b:a 192k audio_final.m4a
 ```
@@ -376,7 +383,18 @@ ffmpeg -y \
 6. **`amix`** — финальный микс.
 7. **`loudnorm`** — приводим к стандарту YouTube/Instagram **−14 LUFS**.
 
-### 6.4 Музыкальная подложка (`build_music.py`)
+### 6.4 Музыкальная подложка (v2 — внешний файл)
+
+В текущей версии музыка — это пользовательский mp3-файл (Dorian Concept — *Hide* slowed+reverbed). Обработка одним вызовом `ffmpeg`:
+
+```bash
+ffmpeg -y -ss 0 -t 70 -i "<path>/Dorian_Concept_-_Hide_Slowed_x_Reverbed.mp3" \
+  -ac 1 -ar 48000 \
+  -af "volume=1.0,afade=t=in:st=0:d=0.6,afade=t=out:st=61:d=1.4,atrim=0:63" \
+  -c:a pcm_s16le bg_music.wav
+```
+
+Для предыдущей версии был синтезированный бэк (скрипт `build_music.py` остаётся в репо):
 
 Полностью синтезированная в sox:
 - **Sub-bass drone** A1 (~55 Hz) с медленным тремоло.
@@ -397,7 +415,7 @@ ffmpeg -y -framerate 30 -i frames/frame_%05d.png \
   -c:v libx264 -pix_fmt yuv420p -preset medium -crf 19 \
   -c:a aac -b:a 192k -shortest \
   -movflags +faststart \
-  vpn_nsa_v1.mp4
+  vpn_nsa.mp4
 ```
 
 Параметры:
@@ -406,7 +424,7 @@ ffmpeg -y -framerate 30 -i frames/frame_%05d.png \
 - `-movflags +faststart` — moov-атом в начале, мгновенный старт стрима.
 - `-shortest` — обрезать по самой короткой дорожке.
 
-Результат: **1080×1920, 59.5 сек, h264/AAC, ~14 МБ**.
+Результат: **1080×1920, 62.5 сек, h264/AAC, ~15 МБ**.
 
 ---
 
@@ -416,10 +434,10 @@ ffmpeg -y -framerate 30 -i frames/frame_%05d.png \
 yaxscjqb/
 ├── README.md                  # этот файл
 ├── script.txt                 # текст озвучки
-├── voice_final.mp3            # TTS-озвучка (59.34 с после atempo=1.13)
+├── voice_final.mp3            # TTS-озвучка (61.99 с после atempo=1.13)
 ├── audio_final.m4a            # финальный микс voice + music (ducked) + fx
-├── vpn_nsa_v1.mp4             # 🎬 готовый shorts
-├── thumbnail.png              # превью-кадр (4-я секунда, BULLRUN)
+├── vpn_nsa.mp4             # 🎬 готовый shorts
+├── thumbnail.png              # превью-кадр (title card)
 ├── fonts/
 │   ├── Montserrat-Black.ttf
 │   ├── Montserrat-ExtraBold.ttf
@@ -429,7 +447,7 @@ yaxscjqb/
 │   ├── alarm.wav, glitch.wav, sub_drop.wav, sweep_up.wav
 │   ├── typewriter.wav, keyclick.wav
 │   └── fx.wav                 # собранная SFX-дорожка
-├── render.py                  # рендер 1785 кадров (11 сцен × 28 капшнов)
+├── render.py                  # рендер 1875 кадров (12 сцен × 29 капшнов)
 ├── build_music.py             # синтез dark cinematic bed (60 с)
 ├── build_audio.py             # SFX timeline + sidechain mix
 └── .gitignore                 # frames/, preview/, voice.mp3, _music_tmp/, bg_music.wav
@@ -439,7 +457,8 @@ yaxscjqb/
 
 | Версия | Тема | Длит. | Сцены | Что добавлено |
 |---|---|---|---|---|
-| v1 (этот ролик) | Как АНБ сломало половину VPN мира | **59.5 с** | **11 крупных сцен / 28 капшнов / 27 SFX-пинов** | Длинный формат, dark cinematic bed, sub-drop на смерти PPTP, баровое сравнение 4000 vs 600000 строк, эллиптическая кривая для Curve25519, пингвин Tux, надгробие |
+| v1 | Как АНБ сломало половину VPN мира | 59.5 с | 11 сцен / 28 капшнов / 27 SFX | Длинный формат, синтезированный dark cinematic bed, sub-drop на смерти PPTP, баровое сравнение 4000 vs 600000 строк, эллиптическая кривая для Curve25519, пингвин Tux, надгробие |
+| **v2 (текущая)** | Та же | **62.5 с** | **12 сцен / 29 капшнов / 28 SFX** | **Title-card в начале** («VPN HISTORY • EP. 1 / КАК АНБ СЛОМАЛО ПОЛОВИНУ VPN МИРА» + красная «CLASSIFIED»-полоса). **Пользовательская музыка** (Dorian Concept — *Hide* slowed+reverbed) вместо синтезированной. **Громкий голос** (volume 2.0 vs music 0.32) + sidechain ducking ratio=12. |
 
 ---
 
@@ -491,16 +510,16 @@ yaxscjqb/
 ffprobe -i file.mp4 2>&1 | grep Duration
 
 # вытащить кадр на проверку
-ffmpeg -ss 7.0 -i vpn_nsa_v1.mp4 -frames:v 1 check.png
+ffmpeg -ss 7.0 -i vpn_nsa.mp4 -frames:v 1 check.png
 
 # проверить громкость
-ffmpeg -i vpn_nsa_v1.mp4 -af volumedetect -f null /dev/null 2>&1 | grep volume
+ffmpeg -i vpn_nsa.mp4 -af volumedetect -f null /dev/null 2>&1 | grep volume
 
 # ускорить/замедлить аудио без изменения тона
 ffmpeg -i voice.mp3 -filter:a "atempo=1.13" voice_final.mp3
 
 # пережать под лимит размера для Instagram (макс ~100 МБ)
-ffmpeg -i vpn_nsa_v1.mp4 -c:v libx264 -crf 25 -preset slow compressed.mp4
+ffmpeg -i vpn_nsa.mp4 -c:v libx264 -crf 25 -preset slow compressed.mp4
 ```
 
 ---
@@ -518,10 +537,15 @@ edge-tts --voice ru-RU-DmitryNeural --rate=+25% \
   --text "$(cat script.txt)" --write-media voice.mp3 --write-subtitles voice.vtt
 ffmpeg -y -i voice.mp3 -filter:a "atempo=1.13" voice_final.mp3
 
-# 4. Музыка (60 с)
-python3 build_music.py
+# 4. Музыка v2 — обработать пользовательский mp3
+ffmpeg -y -ss 0 -t 70 -i "<path>/Dorian_Concept_-_Hide_Slowed_x_Reverbed.mp3" \
+  -ac 1 -ar 48000 \
+  -af "volume=1.0,afade=t=in:st=0:d=0.6,afade=t=out:st=61:d=1.4,atrim=0:63" \
+  -c:a pcm_s16le bg_music.wav
 
-# 5. Рендер 1785 кадров (~5 мин на 8 ядрах)
+# (или v1 fallback: python3 build_music.py)
+
+# 5. Рендер 1875 кадров (~5 мин на 8 ядрах)
 python3 render.py
 
 # 6. SFX + микс
@@ -530,7 +554,7 @@ python3 build_audio.py
 # 7. Финальный mp4
 ffmpeg -y -framerate 30 -i frames/frame_%05d.png -i audio_final.m4a \
   -c:v libx264 -pix_fmt yuv420p -preset medium -crf 19 \
-  -c:a aac -b:a 192k -shortest -movflags +faststart vpn_nsa_v1.mp4
+  -c:a aac -b:a 192k -shortest -movflags +faststart vpn_nsa.mp4
 ```
 
 ---

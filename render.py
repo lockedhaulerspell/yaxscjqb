@@ -26,7 +26,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 W, H = 1080, 1920
 FPS = 30
-DURATION = 59.5
+DURATION = 62.5
 TOTAL_FRAMES = int(DURATION * FPS)
 
 FONTS_DIR = "fonts"
@@ -506,40 +506,99 @@ def key_icon(d, cx, cy, size, color, alpha=255):
 # ============================================================================
 
 SUBTITLES = [
-    (0.09, 2.56,  "2013 • ЭДВАРД СНОУДЕН"),
-    (2.51, 4.18,  "1.5 МЛН ФАЙЛОВ"),
-    (4.18, 6.18,  "ПРОГРАММА BULLRUN"),
-    (6.18, 8.82,  "$250 МЛН В ГОД"),
-    (8.82, 11.33, "СЛОМАТЬ ВСЁ ШИФРОВАНИЕ"),
-    (11.33, 12.57, "НЕ ИЗВНЕ"),
-    (12.57, 13.78, "ИЗНУТРИ"),
-    (13.78, 16.28, "АНБ → RSA: $10 МЛН"),
-    (16.28, 18.78, "DUAL_EC = СТАНДАРТ"),
-    (18.78, 20.32, "NIST ОДОБРИЛ"),
-    (20.32, 22.45, "ВНУТРИ — БЭКДОР"),
-    (22.45, 25.28, "IPsec • VPN КОРПОРАЦИЙ"),
-    (25.28, 28.39, "1024-БИТНЫЙ КЛЮЧ У ВСЕХ"),
-    (28.39, 30.52, "АНБ ВЗЛОМАЛО"),
-    (30.52, 33.10, "VPN = ОТКРЫТАЯ КНИГА"),
-    (33.10, 35.65, "PPTP МЁРТВ (2012)"),
-    (35.65, 37.41, "OPENVPN УСТОЯЛ"),
-    (37.41, 39.14, "БЕЗ DUAL_EC"),
-    (39.14, 41.66, "2015 • ДЖЕЙСОН ДОНЕНФЕЛЬД"),
-    (41.66, 43.27, "WIREGUARD"),
-    (43.27, 44.41, "С НУЛЯ"),
-    (44.41, 45.50, "ОДИН"),
-    (45.50, 46.89, "CHACHA20"),
-    (46.89, 49.20, "CURVE25519"),
-    (49.20, 50.87, "4 000 СТРОК"),
-    (50.87, 53.86, "WIREGUARD В ЯДРЕ LINUX"),
-    (53.86, 56.35, "БЭКДОРОВ БОЛЬШЕ НЕТ"),
-    (56.35, 59.45, "ПЕРЕПИСАЛ ИНТЕРНЕТ"),
+    # Title card (new in v2)
+    (0.09, 2.73,  "КАК АНБ СЛОМАЛО VPN"),
+    # Rest — same as v1 but shifted +2.73 to make room for title
+    (2.81, 5.12,  "2013 • ЭДВАРД СНОУДЕН"),
+    (5.12, 6.79,  "1.5 МЛН ФАЙЛОВ"),
+    (6.79, 8.79,  "ПРОГРАММА BULLRUN"),
+    (8.79, 11.43, "$250 МЛН В ГОД"),
+    (11.43, 13.94, "СЛОМАТЬ ВСЁ ШИФРОВАНИЕ"),
+    (13.94, 15.18, "НЕ ИЗВНЕ"),
+    (15.18, 16.39, "ИЗНУТРИ"),
+    (16.39, 18.89, "АНБ → RSA: $10 МЛН"),
+    (18.89, 21.39, "DUAL_EC = СТАНДАРТ"),
+    (21.39, 22.93, "NIST ОДОБРИЛ"),
+    (22.93, 25.06, "ВНУТРИ — БЭКДОР"),
+    (25.06, 27.89, "IPsec • VPN КОРПОРАЦИЙ"),
+    (27.89, 31.00, "1024-БИТНЫЙ КЛЮЧ У ВСЕХ"),
+    (31.00, 33.13, "АНБ ВЗЛОМАЛО"),
+    (33.13, 35.71, "VPN = ОТКРЫТАЯ КНИГА"),
+    (35.71, 38.26, "PPTP МЁРТВ (2012)"),
+    (38.26, 40.02, "OPENVPN УСТОЯЛ"),
+    (40.02, 41.75, "БЕЗ DUAL_EC"),
+    (41.75, 44.27, "2015 • ДЖЕЙСОН ДОНЕНФЕЛЬД"),
+    (44.27, 45.88, "WIREGUARD"),
+    (45.88, 47.02, "С НУЛЯ"),
+    (47.02, 48.12, "ОДИН"),
+    (48.12, 49.50, "CHACHA20"),
+    (49.50, 51.81, "CURVE25519"),
+    (51.81, 53.48, "4 000 СТРОК"),
+    (53.48, 56.47, "WIREGUARD В ЯДРЕ LINUX"),
+    (56.47, 58.97, "БЭКДОРОВ БОЛЬШЕ НЕТ"),
+    (58.97, 62.45, "ПЕРЕПИСАЛ ИНТЕРНЕТ"),
 ]
 
 # ============================================================================
 # Scenes — every scene takes (img, t_local, dur) and draws stage content.
 # Subtitles are drawn separately on top.
 # ============================================================================
+
+def scene_title(img, t, dur, accent):
+    """0.0 - 2.81  Title card: 'КАК АНБ СЛОМАЛО / ПОЛОВИНУ VPN МИРА'."""
+    d = ImageDraw.Draw(img)
+
+    # Three-line stack: subtitle "VPN HISTORY • EP. 1", title L1, title L2.
+    # Each line punches in with ease_out_back, staggered by 0.18s.
+    lines = [
+        ("VPN HISTORY  •  EP. 1", 64, ACCENT_CYAN, F_BOLD, int(H * 0.30), 0.00),
+        ("КАК АНБ",                240, (245, 250, 255), F_BLACK, int(H * 0.42), 0.18),
+        ("СЛОМАЛО ПОЛОВИНУ",       150, ACCENT_RED, F_BLACK, int(H * 0.52), 0.34),
+        ("VPN МИРА",               260, ACCENT_CYAN, F_BLACK, int(H * 0.64), 0.50),
+    ]
+    for (txt, target_sz, color, font_path, y, delay) in lines:
+        local = t - delay
+        if local < 0:
+            continue
+        p = clamp01(local / 0.35)
+        size = int(lerp(target_sz * 0.4, target_sz, ease_out_back(p)))
+        f = sized_font(font_path, txt, size, int(W * 0.88))
+        shake = int(math.sin(local * 35) * 3) if local < 0.25 else 0
+        draw_centered_text(img, txt, f, y,
+                           fill=color, x_offset=shake,
+                           stroke=4 if target_sz > 100 else 2,
+                           stroke_fill=(0, 0, 0))
+
+    # Bottom: scanning bar - red sweep across, suggesting redaction/declassified.
+    if t > 0.5:
+        p = clamp01((t - 0.5) / 1.6)
+        bar_w = int(W * 0.85)
+        bar_x = (W - bar_w) // 2
+        bar_y = int(H * 0.80)
+        bar_h = 18
+        d.rounded_rectangle([bar_x, bar_y, bar_x + bar_w, bar_y + bar_h],
+                            radius=8, fill=(40, 50, 70, 255))
+        d.rounded_rectangle([bar_x, bar_y, bar_x + int(bar_w * p), bar_y + bar_h],
+                            radius=8, fill=ACCENT_RED + (255,))
+        # "CLASSIFIED" label with a small red dot drawn separately.
+        f_lab = get_font(F_BOLD, 38)
+        draw_centered_text(img, "CLASSIFIED", f_lab, bar_y - 36,
+                           fill=ACCENT_RED, stroke=0)
+        # red dot to the left of the label (blinking)
+        if int(t * 6) % 2 == 0:
+            dot_x, dot_y = W // 2 - 175, bar_y - 36
+            d.ellipse([dot_x - 10, dot_y - 10, dot_x + 10, dot_y + 10],
+                      fill=ACCENT_RED + (255,))
+
+    # Bottom corners — file tabs hint
+    if t > 0.8:
+        p = clamp01((t - 0.8) / 0.5)
+        for (xx, yy) in [(int(W*0.18), int(H*0.88)), (int(W*0.82), int(H*0.88))]:
+            f_path = get_font(F_BOLD, 24)
+            label = "TOP SECRET" if xx < W // 2 else "DECLASSIFIED"
+            d.text((xx - 60, yy), label, font=f_path,
+                   fill=(180, 60, 60, int(255 * p)))
+
 
 def scene_snowden(img, t, dur, accent):
     """0.0 - 4.18  Snowden silhouette + '2013' typewriter + leak"""
@@ -1251,41 +1310,44 @@ def draw_hud(img, t):
 # ============================================================================
 
 SCENES = [
-    (0.00,  4.18,  scene_snowden,  ACCENT_CYAN,   BG_DEEP),
-    (4.18, 11.33,  scene_bullrun,  ACCENT_RED,    BG_DARK_RED),
-    (11.33, 13.78, scene_inside,   ACCENT_RED,    BG_DARK_RED),
-    (13.78, 22.45, scene_rsa_deal, ACCENT_ORANGE, BG_DARK_RED),
-    (22.45, 33.10, scene_ipsec,    ACCENT_ORANGE, BG_DARK_RED),
-    (33.10, 35.65, scene_pptp,     ACCENT_GRAY,   BG_DARK),
-    (35.65, 39.14, scene_openvpn,  ACCENT_GREEN,  BG_DARK_GREEN),
-    (39.14, 45.50, scene_donenfeld, ACCENT_VIOLET, BG_DARK_VIOLET),
-    (45.50, 50.87, scene_crypto,    ACCENT_CYAN,   BG_DARK_VIOLET),
-    (50.87, 53.86, scene_linux,     ACCENT_CYAN,   BG_DEEP),
-    (53.86, 60.00, scene_payoff,    ACCENT_CYAN,   BG_DEEP),
+    (0.00,  2.81,  scene_title,    ACCENT_CYAN,   BG_DEEP),
+    (2.81,  6.79,  scene_snowden,  ACCENT_CYAN,   BG_DEEP),
+    (6.79, 13.94,  scene_bullrun,  ACCENT_RED,    BG_DARK_RED),
+    (13.94, 16.39, scene_inside,   ACCENT_RED,    BG_DARK_RED),
+    (16.39, 25.06, scene_rsa_deal, ACCENT_ORANGE, BG_DARK_RED),
+    (25.06, 35.71, scene_ipsec,    ACCENT_ORANGE, BG_DARK_RED),
+    (35.71, 38.26, scene_pptp,     ACCENT_GRAY,   BG_DARK),
+    (38.26, 41.75, scene_openvpn,  ACCENT_GREEN,  BG_DARK_GREEN),
+    (41.75, 48.12, scene_donenfeld, ACCENT_VIOLET, BG_DARK_VIOLET),
+    (48.12, 53.48, scene_crypto,    ACCENT_CYAN,   BG_DARK_VIOLET),
+    (53.48, 56.47, scene_linux,     ACCENT_CYAN,   BG_DEEP),
+    (56.47, 63.00, scene_payoff,    ACCENT_CYAN,   BG_DEEP),
 ]
 
 
 # Glitch zones — list of (t_start, t_end, intensity).  RGB shift + jitter.
 GLITCH_ZONES = [
-    (6.0, 6.4, 1.0),     # whoosh into BULLRUN reveal
-    (13.6, 14.0, 1.0),   # "ИЗНУТРИ" slam
-    (20.0, 20.4, 1.0),   # bug reveal
-    (28.2, 28.6, 1.0),   # "АНБ ВЗЛОМАЛО"
-    (30.3, 30.7, 0.8),   # VPN = open book
-    (33.0, 33.3, 0.7),   # transition to PPTP
+    (2.6, 2.85, 0.8),    # title fade -> snowden
+    (8.6, 9.0, 1.0),     # whoosh into BULLRUN reveal (was 6.0)
+    (16.2, 16.6, 1.0),   # "ИЗНУТРИ" slam (was 13.6)
+    (22.7, 23.1, 1.0),   # bug reveal (was 20.0)
+    (30.8, 31.2, 1.0),   # "АНБ ВЗЛОМАЛО" (was 28.2)
+    (32.9, 33.3, 0.8),   # VPN = open book (was 30.3)
+    (35.6, 35.9, 0.7),   # transition to PPTP (was 33.0)
 ]
 
 # Flash zones — color flash at scene-change beats.
 FLASH_ZONES = [
-    (4.10, 4.30, ACCENT_RED, 0.7),
-    (11.30, 11.48, ACCENT_RED, 0.6),
-    (13.70, 13.95, (255, 255, 255), 0.55),
-    (22.40, 22.55, ACCENT_ORANGE, 0.5),
-    (33.05, 33.25, (255, 255, 255), 0.55),
-    (35.60, 35.80, ACCENT_GREEN, 0.45),
-    (39.10, 39.30, ACCENT_VIOLET, 0.55),
-    (50.85, 51.05, (255, 255, 255), 0.45),
-    (53.85, 54.05, ACCENT_CYAN, 0.5),
+    (2.78, 2.98, ACCENT_CYAN, 0.55),     # title -> snowden
+    (6.75, 6.95, ACCENT_RED, 0.7),       # snowden -> BULLRUN (was 4.10)
+    (13.91, 14.09, ACCENT_RED, 0.6),     # BULLRUN -> twist (was 11.30)
+    (16.30, 16.55, (255, 255, 255), 0.55),  # -> ИЗНУТРИ (was 13.70)
+    (25.02, 25.18, ACCENT_ORANGE, 0.5),  # -> IPsec (was 22.40)
+    (35.66, 35.86, (255, 255, 255), 0.55),  # -> PPTP (was 33.05)
+    (38.22, 38.42, ACCENT_GREEN, 0.45),  # -> OpenVPN (was 35.60)
+    (41.71, 41.91, ACCENT_VIOLET, 0.55), # -> Donenfeld (was 39.10)
+    (53.45, 53.65, (255, 255, 255), 0.45),  # -> Linux (was 50.85)
+    (56.43, 56.63, ACCENT_CYAN, 0.5),    # -> payoff (was 53.85)
 ]
 
 
